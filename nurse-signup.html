@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nurse Signup</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #eaf1fa;
+    }
+    body {
+      display: flex;
+      flex-direction: row;
+      height: 100vh;
+      min-height: 100vh;
+    }
+    .left-side, .right-side {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    .left-side {
+      background: url('image.jpg') center center/cover no-repeat;
+    }
+    .right-side {
+      background: url('https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?auto=format&fit=crop&w=800&q=80') center center/cover no-repeat;
+    }
+    form {
+      background: rgba(255,255,255,0.20);
+      border-radius: 18px;
+      box-shadow: 0 6px 32px rgba(0,0,0,0.18);
+      padding: 36px 32px 22px 32px;
+      width: 560px;
+      max-width: 90vw;
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-sizing: border-box;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+    }
+    h2 {
+      color: #2b3c6b;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    label {
+      color: #314b57;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    input, button.verify-btn {
+      padding: 13px 12px;
+      font-size: 1.08rem;
+      border: 1.5px solid #b0c4de;
+      border-radius: 8px;
+      /* background: rgba(255,255,255,0.92); */
+      outline: none;
+      box-sizing: border-box;
+    }
+    select{
+        padding: 13px 12px;
+      font-size: 1.08rem;
+      border: 1.5px solid #b0c4de;
+      border-radius: 8px;
+      /* background: rgba(255,255,255,0.92); */
+      outline: none;
+      box-sizing: border-box;
+      width: 100%;
+
+    }
+    input:focus, select:focus {
+      border-color: #1b68ce;
+    }
+    .form-row {
+      display: flex;
+      gap: 16px;
+    }
+    .form-row > * {
+      flex: 1;
+    }
+    .row-mobile {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .row-mobile > input {
+      flex: 1;
+    }
+    .verify-btn {
+      background: linear-gradient(90deg, #259ed0 10%, #22dfd8 80%);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.98rem;
+      white-space: nowrap;
+      border-radius: 8px;
+      padding: 11px 17px;
+      flex-shrink: 0;
+      transition: background 0.3s;
+    }
+    .verify-btn:hover {
+      background: linear-gradient(90deg, #12988a, #15bfea 90%);
+    }
+    .btn-submit {
+      margin-top: 8px;
+      padding: 16px 0;
+      background: linear-gradient(90deg, #2980b9 0%, #6dd5fa 100%);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.18rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 3px 17px rgba(41,128,185,0.2);
+      width: 100%;
+      transition: background 0.3s;
+    }
+    .btn-submit:hover {
+      background: linear-gradient(90deg, #2471a3 0%, #48c6ef 100%);
+    }
+    .action-row {
+      display: flex;
+      justify-content: center;
+      font-size: 0.98rem;
+      margin-top: 8px;
+    }
+    .action-row span {
+      color: #1463ad;
+      text-decoration: underline;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .action-row span:hover {
+      color: #288ec8;
+    }
+    @media (max-width: 1024px) {
+      body {
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      .left-side, .right-side {
+        flex: none;
+        width: 100%;
+        min-height: 50vh;
+      }
+      .left-side {
+        order: 2;
+      }
+      .right-side {
+        order: 1;
+      }
+      form {
+        position: static;
+        transform: none;
+        margin: 25px auto;
+        width: 95vw;
+        padding: 25px 20px;
+        border-radius: 13px;
+      }
+      .form-row, .row-mobile {
+        flex-direction: column;
+      }
+    }
+    @media (max-width: 600px) {
+      form {
+        width: 96vw;
+        padding: 20px 15px;
+      }
+      label, input, select, .verify-btn {
+        font-size: 0.95rem;
+      }
+      .form-row, .row-mobile {
+        gap: 10px;
+      }
+      .verify-btn {
+        width: 100%;
+        margin-top: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="right-side"></div>
+  <div class="left-side">
+    <form action="auth/nurse_signup.php" method="POST" autocomplete="off">
+      <h2>Nurse Sign Up</h2>
+      <div class="form-row">
+        <div>
+          <label for="nurse_name">Name</label>
+          <input id="nurse_name" type="text" name="name" placeholder="Your full name" required>
+        </div>
+        <div>
+          <label for="nurse_email">Email</label>
+          <input id="nurse_email" type="email" name="email"  placeholder="Your email" required>
+        </div>
+      </div>
+      <div class="row-mobile">
+        <input id="nurse_mobile" type="text" name="mobile" placeholder="Mobile number" required>
+        <button type="button" class="verify-btn">Verify</button>
+      </div>
+      <div class="form-row">
+        <div>
+          <label for="nurse_degree">Degree</label>
+          <input id="nurse_degree" type="text" name="degree"  placeholder="Your degree" required>
+        </div>
+        <div>
+          <label for="nurse_experience">Experience (years)</label>
+          <input id="nurse_experience" type="number" name="experience" min="0" step="1" placeholder="Years of experience" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label for="nurse_proficiency">Proficiency</label>
+          <select id="nurse_proficiency" name="proficiency" required>
+            <option value="" disabled selected>Select proficiency</option>
+            <option value="general">General</option>
+            <option value="icu">ICU</option>
+            <option value="pediatrics">Pediatrics</option>
+            <option value="emergency">Emergency</option>
+            <option value="surgical">Surgical</option>
+          </select>
+        </div>
+        <div>
+          <label for="nurse_address">Address</label>
+          <input id="nurse_address" type="text" name="address" placeholder="Your address" required>
+        </div>
+        
+      </div>
+      <div>
+        <label for="nurse_address">Password</label>
+        <input type="password" name="password" placeholder="Create password" required>
+      </div>
+      <button class="btn-submit" type="submit">Register</button>
+      <div class="action-row">
+        <span onclick="window.location.href='nurse-login.html'">Already have an account? Login</span>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

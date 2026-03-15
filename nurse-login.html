@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nurse Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #eaf1fa;
+    }
+    body {
+      display: flex;
+      flex-direction: row;
+      height: 100vh;
+      min-height: 100vh;
+    }
+    .left-side, .right-side {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    .left-side {
+      background: url('image.jpg') center center/cover no-repeat;
+    }
+    .right-side {
+      background: url('https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?auto=format&fit=crop&w=800&q=80') center center/cover no-repeat;
+    }
+    form {
+      background: rgba(255,255,255,0.20);
+      border-radius: 18px;
+      box-shadow: 0 6px 32px rgba(0,0,0,0.18);
+      padding: 36px 32px;
+      width: 400px;
+      max-width: 90vw;
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      box-sizing: border-box;
+    }
+    h2 {
+      color: #2b3c6b;
+      text-align: center;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    label {
+      color: #314b57;
+      font-size: 1rem;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    input {
+      padding: 13px 12px;
+      font-size: 1.09rem;
+      border: 1.5px solid #b0c4de;
+      border-radius: 8px;
+      outline: none;
+      background: rgba(255,255,255,0.7);
+      width: 100%;
+      box-sizing: border-box;
+      transition: border-color 0.2s;
+    }
+    input:focus {
+      border-color: #1b68ce;
+    }
+    .btn-login {
+      padding: 13px;
+      background: linear-gradient(90deg, #2980b9 0%, #6dd5fa 100%);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 7px;
+      box-shadow: 0 2px 13px rgba(41,128,185,0.13);
+      transition: background 0.2s;
+    }
+    .btn-login:hover {
+      background: linear-gradient(90deg, #2471a3 0%, #48c6ef 100%);
+    }
+    .action-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.97rem;
+    }
+    .action-row span {
+      color: #1463ad;
+      text-decoration: underline;
+      cursor: pointer;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .action-row span:hover {
+      color: #288ec8;
+    }
+    @media (max-width: 1024px) {
+      body {
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      .left-side, .right-side {
+        flex: none;
+        width: 100%;
+        min-height: 50vh;
+      }
+      .left-side {
+        order: 1;
+      }
+      .right-side {
+        order: 2;
+      }
+      form {
+        position: static;
+        transform: none;
+        margin: 25px auto;
+        width: 95vw;
+        max-width: 430px;
+        border-radius: 13px;
+        padding: 25px 20px;
+      }
+    }
+    @media (max-width: 600px) {
+      form {
+        width: 96vw;
+        max-width: none;
+        padding: 20px 15px;
+      }
+      label,
+      input {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("timeout") === "1") {
+      alert("Session expired due to inactivity. Please login again.");
+  }
+  </script>
+  
+</head>
+<body>
+
+  <div class="left-side"></div>
+  <div class="right-side">
+    <form action="auth/nurse_login.php" method="POST" autocomplete="off">
+      <h2>Nurse Login</h2>
+      <label for="login_email">Email or Mobile</label>
+      <input id="login_email" name="login" type="text" placeholder="Enter email or mobile" required>
+      <label for="login_password">Password</label>
+      <input id="login_password" name="password" type="password" placeholder="Enter password" required>
+      <button class="btn-login" type="submit">Login</button>
+      <div class="action-row">
+        <span onclick="alert('Forgot password?');">Forgot password?</span>
+        <span onclick="window.location.href='nurse-signup.html'">Not registered? Register</span>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
